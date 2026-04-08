@@ -1,0 +1,21 @@
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="contact.html">Contact</a>
+<a href="admin.html">Admin</a>
+<a href="login.html">Login</a>
+</nav>
+
+<table id="data"></table>
+<script>
+fetch("http://localhost:3000/contacts")
+.then(res=>res.json())
+.then(data=>{
+let html="<tr><th>Name</th><th>Email</th><th>Message</th></tr>";
+data.forEach(function(d){
+html+="<tr><td>"+d.name+"</td><td>"+d.email+"</td><td>"+d.message+"</td></tr>";
+});
+document.getElementById("data").innerHTML=html;
+});
+</script>

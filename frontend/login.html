@@ -1,0 +1,17 @@
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="contact.html">Contact</a>
+<a href="admin.html">Admin</a>
+<a href="login.html">Login</a>
+</nav>
+
+<input id="u"><input id="p" type="password">
+<button onclick="login()">Login</button>
+<script>
+function login(){
+if(document.getElementById("u").value==="admin" && document.getElementById("p").value==="1234") alert("Success");
+else alert("Invalid");
+}
+</script>

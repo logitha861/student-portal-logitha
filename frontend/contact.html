@@ -1,0 +1,30 @@
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="contact.html">Contact</a>
+<a href="admin.html">Admin</a>
+<a href="login.html">Login</a>
+</nav>
+
+<form id="contactForm">
+<input id="name" placeholder="Name">
+<input id="email" placeholder="Email">
+<textarea id="message"></textarea>
+<button>Submit</button>
+</form>
+<script>
+document.getElementById("contactForm").addEventListener("submit", async function(e){
+e.preventDefault();
+await fetch("http://localhost:3000/contacts", {
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+name: document.getElementById("name").value,
+email: document.getElementById("email").value,
+message: document.getElementById("message").value
+})
+});
+alert("Submitted");
+});
+</script>
